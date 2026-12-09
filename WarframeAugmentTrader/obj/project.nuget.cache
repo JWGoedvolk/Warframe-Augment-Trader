@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "zZzF+GBz6yA=",
+  "dgSpecHash": "5Em+yOAsL3I=",
   "success": true,
-  "projectFilePath": "C:\\Users\\User\\Repos\\WarframeAugmentTrader\\WarframeAugmentTrader\\WarframeAugmentTrader\\WarframeAugmentTrader.csproj",
+  "projectFilePath": "C:\\Users\\janwi\\Repos\\WarframeAugmentTrader\\Warframe-Augment-Trader\\WarframeAugmentTrader\\WarframeAugmentTrader.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\User\\.nuget\\packages\\csvhelper\\34.0.0\\csvhelper.34.0.0.nupkg.sha512"
+    "C:\\Users\\janwi\\.nuget\\packages\\csvhelper\\34.0.0\\csvhelper.34.0.0.nupkg.sha512"
   ],
   "logs": []
 }

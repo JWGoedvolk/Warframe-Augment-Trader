@@ -89,6 +89,7 @@ public class WarframeMarketClient
             Console.WriteLine("No items found");
             return new List<TopOrders>();
         }
+
         List<TopOrders> topOrders = new List<TopOrders>();
         foreach (var item in items)
         {
@@ -123,6 +124,23 @@ public class WarframeMarketClient
         var json = await response.Content.ReadAsStringAsync();
         
         var result = JsonSerializer.Deserialize<ApiResponse<TopOrders>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-        return result?.Data ?? new TopOrders();
+        if (result?.Data == null)
+        {
+            Console.WriteLine($"Failed to deserialize response for {searchTerm}. Response: {json}");
+            Console.WriteLine($"Requested URL: {response.RequestMessage?.RequestUri}");
+            Console.WriteLine($"Status: {(int)response.StatusCode}");
+            Console.WriteLine($"Response: {json}");
+            return new TopOrders();
+        }
+        TopOrders orders = result.Data;
+        if (isSlug)
+        {
+            orders.OrderedItem = _itemManager.GetItemFromSlug(searchTerm);
+        }
+        else
+        {
+            orders.OrderedItem = _itemManager.GetItemFromId(searchTerm);
+        }
+            return orders;
     }
 }

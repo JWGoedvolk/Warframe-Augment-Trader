@@ -5,7 +5,8 @@ namespace WarframeAugmentTrader.Services;
 
 public class CsvServices
 {
-    private const string SearchFile = "C:\\Users\\User\\Repos\\WarframeAugmentTrader\\WarframeAugmentTrader\\WarframeAugmentTrader\\Searches.csv"; // Path to the file with all the items to search for
+    private const string SearchFile = "Searches.csv"; // Path to the file with all the items to search for
+    private static string SearchFilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), SearchFile);
     private ItemManager _itemManager;
     public List<Item> SearchItems;
 
@@ -15,7 +16,14 @@ public class CsvServices
         SearchItems = new List<Item>();
         
         Console.WriteLine("Reading and parsing search items...");
-        using var reader = CsvReader.FromFile(SearchFile);
+
+        if (!File.Exists(SearchFilePath))
+        {
+            Console.WriteLine($"Search file not found at {SearchFilePath}");
+            return;
+        }
+
+        using var reader = CsvReader.FromFile(SearchFilePath);
         var searchName = reader.GetFieldIndex("Name");
         while (reader.Read())
         {

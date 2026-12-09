@@ -28,8 +28,15 @@ public class MarketAnalyzer
         {
             orderedItemId = topOrder.Sell[0].Id;
         }
-        
-        Console.WriteLine($"Top orders for {_itemManager.GetItemFromId(orderedItemId).Name}: ");
+
+        var item = topOrder.OrderedItem;
+        if (item == null)
+        {
+            Console.WriteLine($"Item with ID '{orderedItemId}' not found.");
+            return;
+        }
+
+        Console.WriteLine($"Top orders for {item.Name}: ");
         if (topOrder.Sell.Count > 0)
         {
             Console.WriteLine("  Sell:");
@@ -44,7 +51,7 @@ public class MarketAnalyzer
             }
             avgSellPrice = totalSellPrice / topOrder.Sell.Count;
             avgSellQuantity = totalSellQuantity / topOrder.Sell.Count;
-            
+
             Console.WriteLine($"    Average Price: {avgSellPrice}");
             Console.WriteLine($"    Average Quantity: {avgSellQuantity}");
         }
@@ -62,7 +69,7 @@ public class MarketAnalyzer
             }
             avgBuyPrice = totalBuyPrice / topOrder.Buy.Count;
             avgBuyQuantity = totalBuyQuantity / topOrder.Buy.Count;
-            
+
             Console.WriteLine($"    Average Price: {avgBuyPrice}");
             Console.WriteLine($"    Average Quantity: {avgBuyQuantity}");
         }
