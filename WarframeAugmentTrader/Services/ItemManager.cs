@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using CsvHelper;
 using WarframeAugmentTrader.Models;
+using Microsoft.Extensions.Logging;
 
 namespace WarframeAugmentTrader.Services;
 
@@ -9,71 +10,59 @@ namespace WarframeAugmentTrader.Services;
 /// </summary>
 public class ItemManager
 {
-    
+    private readonly ILogger _logger;
+
     private static string ItemFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "items.json"); // Path to the item file
+
+    public Dictionary<string, Item> Items { get; } = new(StringComparer.OrdinalIgnoreCase); // A dictionary of the item name to its Item class
     
-    public Dictionary<string, Item> Items { get; set; } // A dictionary of the item name to its Item class
-    
-    /// <summary>
-    /// Initialize the Item Manager and gather all items from the item file into its dictionary entry
-    /// </summary>
-    public ItemManager()
+    public ItemManager(ILogger logger)
     {
-        Console.WriteLine($"Starting the ItemManager constructor");
-        
-        Items = new Dictionary<string, Item>();
-        
-        Console.WriteLine("Reading and parsing items from file...");
+        _logger = logger;
+        _logger.LogInformation("A new ItemManger instance has been created.");
+    }
 
-        // Null check the search items file
-        if (!File.Exists(ItemFile))
+    public void LoadItems(IEnumerable<Item> items)
+    {
+        _logger.LogInformation("Starting item loading");
+        _logger.LogInformation($"Loading {items.Count()} items");
+        Items.Clear();
+        foreach (var item in items)
         {
-            Console.WriteLine($"Item file not found at {ItemFile}");
-            return;
-        }
-        else
-        {
-            string jsonString = File.ReadAllText(ItemFile); // get the content of the file as a string
-            using JsonDocument document = JsonDocument.Parse(jsonString); // turn the string into a Json document
-            JsonElement items = document.RootElement.GetProperty("data"); // get the property all the items are in
-
-            // Loop through all the items in the Json document
-            foreach (var item in items.EnumerateArray())
+            if (string.IsNullOrWhiteSpace(item.Name))
             {
-                // Make a temporary item class to build from the current item from the file
-                Item newItem = new Item(
-                    item.GetProperty("id").GetString(),
-                    item.GetProperty("i18n").GetProperty("en").GetProperty("name").GetString(),
-                    item.GetProperty("slug").GetString(),
-                    new List<string?>()
-                    );
-                foreach (var tag in item.GetProperty("tags").EnumerateArray())
-                {
-                    newItem.Tags?.Add(tag.GetString());
-                }
-
-                // Add the finished item from the file to the dictionary
-                Items.Add(newItem.Name, newItem);
+                _logger.LogWarning($"Skipping item with no name: {item.Id}");
+                continue; // Skip items with no name
             }
-            Console.WriteLine($"Item file reading and parsing complete!");
 
-            Console.WriteLine($"Finished the ItemManager constructor");
+            if (!Items.TryAdd(item.Name, item))
+            {
+                _logger.LogWarning($"Duplicate item name detected: {item.Name}");
+            }
         }
-        
+
+        if (Items.Count == 0)
+        {
+            _logger.LogCritical("No items were loaded. Please check the source data.");
+            throw new InvalidOperationException("No items were loaded. Please check the source data.");
+        }
     }
 
     public Item? GetItemFromId(string id)
     {
+        _logger.LogInformation($"Searching for item with ID: {id}");
         return Items.Values.FirstOrDefault(i => i.Id == id);
     }
 
     public Item? GetItemFromSlug(string slug)
     {
+        _logger.LogInformation($"Searching for item with slug: {slug}");
         return Items.Values.FirstOrDefault(i => i.Slug == slug);
     }
 
     public Item? GetItemFromName(string name)
     {
+        _logger.LogInformation($"Searching for item with name: {name}");
         return Items.Values.FirstOrDefault(i => i.Name == name);
     }
 }

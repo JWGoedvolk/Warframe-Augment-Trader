@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WarframeAugmentTrader")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd0d6c7af6699ee1d8aa0b2f69013a8ceb309b7e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f173f736294a019fd84b766a8293708d06cbe35")]
 [assembly: System.Reflection.AssemblyProductAttribute("WarframeAugmentTrader")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WarframeAugmentTrader")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,14 +1,17 @@
 ﻿using WarframeAugmentTrader.Models;
+using Microsoft.Extensions.Logging;
 
 namespace WarframeAugmentTrader.Services;
 
 public class MarketAnalyzer
 {
+    private readonly ILogger _logger;
     ItemManager _itemManager;
     
-    public MarketAnalyzer(ItemManager itemManager)
+    public MarketAnalyzer(ItemManager itemManager, ILogger logger)
     {
         _itemManager = itemManager;
+        _logger = logger;
     }
     
     public void AnalyzeTopOrder(TopOrders topOrder)
@@ -16,7 +19,7 @@ public class MarketAnalyzer
         string orderedItemId = "";
         if (topOrder.Sell.Count == 0 && topOrder.Buy.Count == 0)
         {
-            Console.WriteLine("Top orders provided contains no buy or sell orders");
+            _logger.LogWarning("Top orders provided contains no buy or sell orders");
             return;
         }
 
@@ -32,7 +35,7 @@ public class MarketAnalyzer
         var item = topOrder.OrderedItem;
         if (item == null)
         {
-            Console.WriteLine($"Item with ID '{orderedItemId}' not found.");
+            _logger.LogWarning($"Item with ID '{orderedItemId}' not found.");
             return;
         }
 

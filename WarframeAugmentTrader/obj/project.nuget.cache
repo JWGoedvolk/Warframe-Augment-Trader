@@ -1,10 +1,22 @@
 {
   "version": 2,
-  "dgSpecHash": "5Em+yOAsL3I=",
+  "dgSpecHash": "KA70JLZ68RM=",
   "success": true,
   "projectFilePath": "C:\\Users\\janwi\\Repos\\WarframeAugmentTrader\\Warframe-Augment-Trader\\WarframeAugmentTrader\\WarframeAugmentTrader.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\janwi\\.nuget\\packages\\csvhelper\\34.0.0\\csvhelper.34.0.0.nupkg.sha512"
+    "C:\\Users\\janwi\\.nuget\\packages\\csvhelper\\34.0.0\\csvhelper.34.0.0.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.3\\microsoft.extensions.configuration.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\10.0.3\\microsoft.extensions.configuration.abstractions.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.configuration.binder\\10.0.3\\microsoft.extensions.configuration.binder.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.3\\microsoft.extensions.dependencyinjection.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.3\\microsoft.extensions.dependencyinjection.abstractions.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.logging\\10.0.3\\microsoft.extensions.logging.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.3\\microsoft.extensions.logging.abstractions.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.logging.configuration\\10.0.3\\microsoft.extensions.logging.configuration.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.logging.console\\10.0.3\\microsoft.extensions.logging.console.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.options\\10.0.3\\microsoft.extensions.options.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\10.0.3\\microsoft.extensions.options.configurationextensions.10.0.3.nupkg.sha512",
+    "C:\\Users\\janwi\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.3\\microsoft.extensions.primitives.10.0.3.nupkg.sha512"
   ],
   "logs": []
 }

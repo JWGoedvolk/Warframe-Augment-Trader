@@ -1,5 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarframeAugmentTrader", "WarframeAugmentTrader\WarframeAugmentTrader.csproj", "{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}"
 EndProject
 Global
@@ -12,5 +15,11 @@ Global
 		{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E6B5488F-40FD-4A42-A0E9-35B2F32949D5}
 	EndGlobalSection
 EndGlobal
