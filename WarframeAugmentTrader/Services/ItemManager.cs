@@ -22,9 +22,25 @@ public class ItemManager
         _logger.LogInformation("A new ItemManger instance has been created.");
     }
 
-    public void LoadItems(IEnumerable<Item> items)
+    public void LoadItems(IEnumerable<Item> items, bool isLoadingFromFile = false)
     {
         _logger.LogInformation("Starting item loading");
+        _logger.LogInformation("Loading items from {Source}", isLoadingFromFile ? "file" : "API");
+
+        if (isLoadingFromFile)
+        {
+            _logger.LogInformation($"Loading items from file: {ItemFile}");
+            if (!File.Exists(ItemFile))
+            {
+                _logger.LogError($"Item file not found at {ItemFile}");
+                throw new FileNotFoundException($"Item file not found at {ItemFile}");
+            }
+            var json = File.ReadAllText(ItemFile);
+            items = JsonSerializer.Deserialize<List<Item>>(json) ?? throw new InvalidOperationException("Failed to deserialize items from file.");
+            _logger.LogInformation($"Loaded {items.Count()} items from file.");
+            return;
+        }
+
         _logger.LogInformation($"Loading {items.Count()} items");
         Items.Clear();
         foreach (var item in items)
@@ -46,6 +62,8 @@ public class ItemManager
             _logger.LogCritical("No items were loaded. Please check the source data.");
             throw new InvalidOperationException("No items were loaded. Please check the source data.");
         }
+
+        _logger.LogInformation($"Loaded {Items.Count} items successfully.");
     }
 
     public Item? GetItemFromId(string id)
