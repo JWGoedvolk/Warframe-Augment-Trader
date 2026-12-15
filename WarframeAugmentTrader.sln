@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36705.20
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12511.8 oobstable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarframeAugmentTrader", "WarframeAugmentTrader\WarframeAugmentTrader.csproj", "{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WarframeAugmentTrader.Web", "WarframeAugmentTrader.Web\WarframeAugmentTrader.Web.csproj", "{FFDCEA84-57BC-4555-9328-C72446D9F300}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E30568DB-77A8-44F5-9977-C9DC5CEE62FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFDCEA84-57BC-4555-9328-C72446D9F300}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFDCEA84-57BC-4555-9328-C72446D9F300}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFDCEA84-57BC-4555-9328-C72446D9F300}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFDCEA84-57BC-4555-9328-C72446D9F300}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
