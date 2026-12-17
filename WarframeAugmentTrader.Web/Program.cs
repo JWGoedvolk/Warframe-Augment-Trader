@@ -27,6 +27,12 @@ var market = app.Services.GetRequiredService<WarframeMarketClient>();
 var items = await market.AsyncGetItems();
 itemManager.LoadItems(items);
 
+
+// Rewrite "/" to the default file, then serve files from wwwroot.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+#region Endpoint Mapping
 app.MapGet("/health", (ILogger<Program> logger) =>
 {
     logger.LogInformation("Health check requested");
@@ -68,5 +74,6 @@ app.MapGet(
         // ASP.NET Core serializes this result as JSON.
         return Results.Ok(topOrders);
     });
+#endregion
 
 app.Run();

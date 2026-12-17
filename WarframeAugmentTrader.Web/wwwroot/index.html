@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Warframe Trader</title>
+
+    <!-- Styling and search behavior will go in separate files. -->
+    <link rel="stylesheet" href="/css/site.css">
+    <script src="/js/search.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Warframe Trader</h1>
+        <p>Search Warframe Market items individually or from a CSV file.</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="quick-search-heading">
+            <h2 id="quick-search-heading">Quick item search</h2>
+
+            <!-- The item input will later show suggestions from the catalogue. -->
+            <form id="quick-search-form">
+                <label for="item-search">Item name</label>
+                <input id="item-search"
+                       name="item"
+                       type="search"
+                       placeholder="Start typing an item name"
+                       autocomplete="off"
+                       required>
+
+                <button type="submit">Search item</button>
+            </form>
+        </section>
+
+        <section aria-labelledby="bulk-search-heading">
+            <h2 id="bulk-search-heading">Bulk search</h2>
+
+            <!-- The browser uploads this file to the ASP.NET app when submitted. -->
+            <form id="bulk-search-form">
+                <label for="search-file">Choose a CSV file</label>
+                <input id="search-file"
+                       name="file"
+                       type="file"
+                       accept=".csv,text/csv"
+                       required>
+
+                <p>The CSV should contain a <code>Name</code> column.</p>
+                <button type="submit">Search file</button>
+            </form>
+        </section>
+
+        <!-- Screen readers announce updates written here by JavaScript. -->
+        <p id="search-status" role="status" aria-live="polite"></p>
+    </main>
+</body>
+</html>
