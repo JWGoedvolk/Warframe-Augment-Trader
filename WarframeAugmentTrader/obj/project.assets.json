@@ -256,6 +256,22 @@
         "build": {
           "buildTransitive/net8.0/_._": {}
         }
+      },
+      "WarframeAugmentTrader.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "CsvHelper": "34.0.0",
+          "Microsoft.Extensions.Logging": "10.0.3",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.3",
+          "Microsoft.Extensions.Logging.Console": "10.0.3"
+        },
+        "compile": {
+          "bin/placeholder/WarframeAugmentTrader.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/WarframeAugmentTrader.Core.dll": {}
+        }
       }
     }
   },
@@ -706,13 +722,19 @@
         "microsoft.extensions.primitives.nuspec",
         "useSharedDesignerContext.txt"
       ]
+    },
+    "WarframeAugmentTrader.Core/1.0.0": {
+      "type": "project",
+      "path": "../WarframeAugmentTrader.Core/WarframeAugmentTrader.Core.csproj",
+      "msbuildProject": "../WarframeAugmentTrader.Core/WarframeAugmentTrader.Core.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
       "CsvHelper >= 34.0.0",
       "Microsoft.Extensions.Logging >= 10.0.3",
-      "Microsoft.Extensions.Logging.Console >= 10.0.3"
+      "Microsoft.Extensions.Logging.Console >= 10.0.3",
+      "WarframeAugmentTrader.Core >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -747,7 +769,11 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\janwi\\Repos\\WarframeAugmentTrader\\Warframe-Augment-Trader\\WarframeAugmentTrader.Core\\WarframeAugmentTrader.Core.csproj": {
+              "projectPath": "C:\\Users\\janwi\\Repos\\WarframeAugmentTrader\\Warframe-Augment-Trader\\WarframeAugmentTrader.Core\\WarframeAugmentTrader.Core.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

@@ -17,4 +17,8 @@
       <Folder Include="wwwroot\" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\WarframeAugmentTrader.Core\WarframeAugmentTrader.Core.csproj" />
+    </ItemGroup>
+
 </Project>

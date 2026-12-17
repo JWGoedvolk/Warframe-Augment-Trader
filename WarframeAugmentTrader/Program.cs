@@ -24,8 +24,8 @@ var logger = loggerFactory.CreateLogger("WarframeTrader");
 #endregion
 
 logger.LogInformation("Starting Warframe Trader...");
-ItemManager itemManager = new ItemManager(logger);
-WarframeMarketClient market = new WarframeMarketClient(itemManager, logger);
+ItemManager itemManager = new ItemManager(loggerFactory.CreateLogger<ItemManager>());
+WarframeMarketClient market = new WarframeMarketClient(itemManager, loggerFactory.CreateLogger<WarframeMarketClient>());
 var items = await market.AsyncGetItems();
 itemManager.LoadItems(items);
 

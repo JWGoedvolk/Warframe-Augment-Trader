@@ -15,7 +15,7 @@ namespace WarframeAugmentTrader.API;
 /// </summary>
 public class WarframeMarketClient
 {
-    private readonly ILogger _logger;
+    private readonly ILogger<WarframeMarketClient> _logger;
 
     private const string BaseUrl = "https://api.warframe.market/v2/";
     private readonly HttpClient _http;
@@ -29,7 +29,7 @@ public class WarframeMarketClient
     /// <summary>
     /// Creates an HTTP client for sending and receiving API requests. Also initializes the item database from the item file
     /// </summary>
-    public WarframeMarketClient(ItemManager itemManager, ILogger logger)
+    public WarframeMarketClient(ItemManager itemManager, ILogger<WarframeMarketClient> logger)
     {
         _logger = logger;
         _logger.LogInformation("Initializing WarframeMarketClient...");

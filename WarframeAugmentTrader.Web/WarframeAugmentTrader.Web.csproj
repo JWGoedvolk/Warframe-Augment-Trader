@@ -6,4 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\WarframeAugmentTrader.Core\WarframeAugmentTrader.Core.csproj" />
+  </ItemGroup>
+
 </Project>

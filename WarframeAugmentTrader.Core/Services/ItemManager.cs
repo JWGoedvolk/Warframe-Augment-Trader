@@ -10,13 +10,13 @@ namespace WarframeAugmentTrader.Services;
 /// </summary>
 public class ItemManager
 {
-    private readonly ILogger _logger;
+    private readonly ILogger<ItemManager> _logger;
 
     private static string ItemFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "items.json"); // Path to the item file
 
     public Dictionary<string, Item> Items { get; } = new(StringComparer.OrdinalIgnoreCase); // A dictionary of the item name to its Item class
     
-    public ItemManager(ILogger logger)
+    public ItemManager(ILogger<ItemManager> logger)
     {
         _logger = logger;
         _logger.LogInformation("A new ItemManger instance has been created.");
