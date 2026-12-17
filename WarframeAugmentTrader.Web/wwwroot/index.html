@@ -7,6 +7,7 @@
 
     <!-- Styling and search behavior will go in separate files. -->
     <link rel="stylesheet" href="/css/site.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" defer></script>
     <script src="/js/searches.js" defer></script>
 </head>
 <body>
@@ -54,6 +55,9 @@
 
         <!-- Screen readers announce updates written here by JavaScript. -->
         <p id="search-status" role="status" aria-live="polite"></p>
+
+        <!-- JavaScript will add one pair of charts for each searched item. -->
+        <section id="search-results" aria-live="polite" hidden></section>
     </main>
 </body>
 </html>

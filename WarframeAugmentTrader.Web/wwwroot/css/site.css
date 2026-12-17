@@ -1,0 +1,13 @@
+﻿.chart-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.chart-panel {
+    min-width: 0;
+}
+
+.chart-canvas {
+    height: 280px;
+}
