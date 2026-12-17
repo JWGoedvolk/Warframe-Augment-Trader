@@ -7,7 +7,7 @@
 
     <!-- Styling and search behavior will go in separate files. -->
     <link rel="stylesheet" href="/css/site.css">
-    <script src="/js/search.js" defer></script>
+    <script src="/js/searches.js" defer></script>
 </head>
 <body>
     <header>
@@ -25,9 +25,11 @@
                 <input id="item-search"
                        name="item"
                        type="search"
+                       list="item-suggestions"
                        placeholder="Start typing an item name"
                        autocomplete="off"
                        required>
+                <datalist id="item-suggestions"></datalist>
 
                 <button type="submit">Search item</button>
             </form>
